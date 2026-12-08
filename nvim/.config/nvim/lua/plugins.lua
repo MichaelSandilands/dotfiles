@@ -11,6 +11,7 @@ require 'plugins.autopairs'
 require 'plugins.conform'
 require 'plugins.lspconfig'
 require 'plugins.debug'
+require 'plugins.neotest' -- after debug: its debug mode uses the python adapter set up there
 require 'plugins.gitsigns'
 require 'plugins.guess-indent'
 require 'plugins.indent-blankline'

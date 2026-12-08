@@ -47,6 +47,10 @@ Change it to the database you mostly use; a project `.sqlfluff` overrides it.
 - **Python reference repo** at `~/ref/python-ref` for `<leader>fp` / `<leader>fP`
 (path set in `nvim/.config/nvim/lua/plugins/telescope.lua`). Optional: without it the
 maps just show a warning.
+- **Python projects:** start Neovim with `uv run nvim` (or `uv run --env-file .env nvim`).
+Mason's tools come last on Neovim's `PATH`, so the project's own ruff and mypy (from `.venv`)
+are the ones the editor runs. mypy errors show through nvim-lint when mypy is in the project.
+Tests run from the editor with neotest (`<leader>n`); neotest-python finds the project's `.venv`.
 - Molten kernels are found by project name. In each uv project:
 
 ```sh

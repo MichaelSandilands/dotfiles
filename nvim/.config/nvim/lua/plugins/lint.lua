@@ -6,6 +6,11 @@ local lint = require 'lint'
 lint.linters_by_ft = {
   markdown = { 'markdownlint' }, -- Make sure to install `markdownlint` via mason / npm
   sql = { 'sqlfluff' }, -- dialect comes from ~/.config/sqlfluff/.sqlfluff (sqlfluff package)
+  -- mypy from the project's .venv (start Neovim with `uv run nvim`), reading its settings
+  -- from pyproject.toml, so the editor shows the same type errors as pre-commit and CI.
+  -- Skipped where no mypy is on PATH, rather than warning in every Python buffer.
+  -- mypy checks the saved file, so its errors update when you write the buffer.
+  python = vim.fn.executable 'mypy' == 1 and { 'mypy' } or {},
 }
 
 -- Create autocommand which carries out the actual linting

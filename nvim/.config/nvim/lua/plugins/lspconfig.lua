@@ -157,7 +157,12 @@ vim.pack.add {
 }
 
 -- Automatically install LSPs and related tools to stdpath for Neovim
-require('mason').setup {}
+require('mason').setup {
+  -- Put Mason's tools last on Neovim's PATH, as .bashrc does for the shell. Started with
+  -- `uv run nvim`, a project's own pinned tools (.venv/bin: ruff, mypy, sqlfluff) then win
+  -- over Mason's copies, so the editor and CI run the same versions.
+  PATH = 'append',
+}
 
 -- Translates between nvim-lspconfig server names and mason.nvim package names (e.g. lua_ls <-> lua-language-server)
 require('mason-lspconfig').setup {
