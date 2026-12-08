@@ -22,6 +22,7 @@ require 'plugins.mini'
 require 'plugins.minuet-ai'
 require 'plugins.molten'
 require 'plugins.neo-tree'
+require 'plugins.neogen' -- after autocomplete: places docstrings with LuaSnip
 require 'plugins.quarto'
 require 'plugins.tmux'
 require 'plugins.todo-comments'

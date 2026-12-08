@@ -51,6 +51,8 @@ maps just show a warning.
 Mason's tools come last on Neovim's `PATH`, so the project's own ruff and mypy (from `.venv`)
 are the ones the editor runs. mypy errors show through nvim-lint when mypy is in the project.
 Tests run from the editor with neotest (`<leader>n`); neotest-python finds the project's `.venv`.
+Python files are formatted on save with ruff. `<leader>D` writes a Google-style docstring skeleton
+(neogen), and the debugger shows variable values inline (nvim-dap-virtual-text).
 - Molten kernels are found by project name. In each uv project:
 
 ```sh

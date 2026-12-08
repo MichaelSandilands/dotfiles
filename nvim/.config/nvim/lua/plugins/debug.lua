@@ -11,6 +11,7 @@ vim.pack.add {
   'https://github.com/nvim-neotest/nvim-nio',
   'https://github.com/mason-org/mason.nvim',
   'https://github.com/jay-babu/mason-nvim-dap.nvim',
+  'https://github.com/theHamsta/nvim-dap-virtual-text',
 }
 
 local dap = require 'dap'
@@ -91,6 +92,10 @@ dapui.setup {
     },
   },
 }
+
+-- Show each variable's current value next to the line that set it, while stopped in the debugger.
+-- Toggle with :DapVirtualTextToggle.
+require('nvim-dap-virtual-text').setup {}
 
 dap.listeners.after.event_initialized['dapui_config'] = dapui.open
 dap.listeners.before.event_terminated['dapui_config'] = dapui.close

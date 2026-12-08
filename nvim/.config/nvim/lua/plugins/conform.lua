@@ -6,7 +6,7 @@ require('conform').setup {
     -- You can specify filetypes to autoformat on save here:
     local enabled_filetypes = {
       lua = true,
-      -- python = true,
+      python = true, -- ruff from the project's .venv under `uv run nvim` (Mason's PATH is 'append')
     }
     if enabled_filetypes[vim.bo[bufnr].filetype] then
       return { timeout_ms = 500 }
