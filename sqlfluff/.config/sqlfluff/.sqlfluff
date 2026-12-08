@@ -1,0 +1,6 @@
+; User-wide sqlfluff defaults (conform formatter + nvim-lint in Neovim).
+; sqlfluff won't run without a dialect. A project's own .sqlfluff overrides this.
+; List dialects with `sqlfluff dialects`; change to the one you mostly use
+; (e.g. postgres, sqlite, duckdb, bigquery).
+[sqlfluff]
+dialect = ansi
